@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designer Profile Card</title>
+    <style>
+        /* Base styling for centering */
+        body {
+            background: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        /* Card container logic */
+        .card {
+            position: relative;
+            width: 250px;
+            height: 350px;
+            background: #f00;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(315deg, #03a9f4, #ff0058);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(315deg, #03a9f4, #ff0058);
+            filter: blur(30px);
+        }
+
+        .card b {
+            position: absolute;
+            inset: 6px;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 2;
+            border-radius: 10px;
+        }
+
+        /* Profile Image */
+        .card .profile-img {
+            position: absolute;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            scale: 0.9;
+            opacity: 0.4;
+            transition: 0.5s;
+            border-radius: 8px;
+            filter: grayscale(20%);
+        }
+
+        .card:hover .profile-img {
+            scale: 1.1;
+            opacity: 0.6;
+            transform: translateY(-20px);
+            filter: grayscale(0%);
+        }
+
+        /* Content Overlay - Fixed Z-Index */
+        .card .content {
+            position: absolute;
+            z-index: 10; /* Upore deya hoyeche jate click kaj kore */
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: scale(0);
+            transition: 0.5s;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            pointer-events: none; /* Normal thakle click hobe na */
+        }
+
+        .card:hover .content {
+            transform: scale(1);
+            bottom: 0px;
+            pointer-events: all; /* Hover korle click enable hobe */
+        }
+
+        .content .title {
+            position: relative;
+            color: #fff;
+            font-weight: 700;
+            line-height: 1.2em;
+            font-size: 1.1em;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-align: center;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .content .title span {
+            font-weight: 300;
+            font-size: 0.75em;
+            color: #03a9f4;
+        }
+
+        /* Social Icons (SCI) */
+        .content .sci {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+            padding: 0;
+        }
+
+        .sci li {
+            list-style: none;
+        }
+
+        .sci li a {
+            position: relative;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.1);
+            fill: currentColor;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: 0.5s;
+            backdrop-filter: blur(5px);
+        }
+
+        .sci li a:hover {
+            color: #fff;
+            transform: translateY(-5px);
+        }
+
+        .sci li a.facebook:hover {
+            background: #1877F2;
+            box-shadow: 0 5px 15px rgba(24, 119, 242, 0.4);
+        }
+
+        .sci li a.instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            box-shadow: 0 5px 15px rgba(220, 39, 67, 0.4);
+        }
+
+        .sci svg {
+            width: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <b></b>
+    <img src="https://i.ibb.co.com/WNGtrqpb/235a9f9ddb1c14f7eb2a6168801adc12.jpg" alt="Profile" class="profile-img">
+    
+    <div class="content">
+        <p class="title">Welcome to <br><span>my social media accunt</span></p>
+        <ul class="sci">
+            <li>
+                <a href="https://www.facebook.com/share/18LHEiSWPC/" target="_blank" class="facebook">
+                    <svg viewBox="0 0 320 512"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"></path></svg>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.instagram.com/ariyan10821?igsh=MTR3MWYzaGVsbXB1eg==" target="_blank" class="instagram">
+                    <svg viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>
